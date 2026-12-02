@@ -144,7 +144,7 @@ jobs:
           echo "ASH=$RUNNER_TEMP/ash/ash" >> "$GITHUB_ENV"
       - name: Install the matching hxn CLI
         run: |
-          version="$(python3 -c 'import json,subprocess; from pathlib import Path; root=subprocess.check_output(["haxelib","libpath","hxn-audio"],text=True).strip(); print(json.loads((Path(root)/"haxelib.json").read_text())["dependencies"]["hxn"])')"
+          version="$(python3 -c 'import json,subprocess; from pathlib import Path; root=subprocess.check_output(["haxelib","libpath","hxn-audio"],text=True).strip(); print(json.loads((Path(root)/"haxelib.json").read_text())["hxn"]["version"])')"
           cargo install --git https://github.com/hx-n/hxn.git --tag "v$version" --locked hxn-cli
           hxn plugins
           hxn audio doctor
