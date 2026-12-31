@@ -43,6 +43,9 @@
   notices and any required source availability. Refresh its pinned inventory
   after changing Cargo manifests or the lock file. Skill documentation links
   use absolute HTTPS repository URLs.
+  Run `python3 scripts/third_party_notices.py --extra-manifest <hxn>/Cargo.toml
+  --extra-package hxn-hl`, where `<hxn>` is a checkout of the hxn release that
+  the crate depends on. The HashLink library links the crates of `hxn-hl`.
 
 ## Logging
 

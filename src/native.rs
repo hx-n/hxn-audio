@@ -24,6 +24,8 @@ pub struct Device {
     pub default: bool,
 }
 pub fn devices() -> Result<Vec<Device>, String> {
+    #[cfg(target_os = "android")]
+    context()?;
     let host = cpal::default_host();
     let default_device = host.default_output_device();
     let default = default_device.as_ref().and_then(|d| d.id().ok());
@@ -175,6 +177,8 @@ impl Output {
         Ok(())
     }
     pub fn select(&mut self, id: &str) -> Result<(), String> {
+        #[cfg(target_os = "android")]
+        context()?;
         // Resolve first so an invalid device name leaves a running stream intact.
         let device = if id.is_empty() {
             cpal::default_host().default_output_device()
@@ -304,6 +308,31 @@ fn build<T: SizedSample + FromSample<f32>>(
             Some(Duration::from_secs(2)),
         )
         .map_err(|e| e.to_string())
+}
+
+/// Gives this library's copy of ndk-context the JavaVM and the activity, which CPAL reads.
+/// The window host publishes them. A host without a window initializes ndk-context itself.
+#[cfg(target_os = "android")]
+fn context() -> Result<(), String> {
+    use std::{ffi::c_void, ptr::null_mut, sync::Mutex};
+    unsafe extern "C" {
+        fn hxn_audio_android_host(vm: *mut *mut c_void, activity: *mut *mut c_void) -> i32;
+    }
+    static READY: Mutex<bool> = Mutex::new(false);
+    let mut ready = READY.lock().unwrap_or_else(|e| e.into_inner());
+    if *ready {
+        return Ok(());
+    }
+    let (mut vm, mut activity) = (null_mut(), null_mut());
+    if unsafe { hxn_audio_android_host(&mut vm, &mut activity) } != 0 {
+        unsafe { ndk_context::initialize_android_context(vm, activity) };
+    } else {
+        std::panic::catch_unwind(ndk_context::android_context).map_err(
+            |_| "Android host must define hxn_android_context or initialize ndk-context before opening audio",
+        )?;
+    }
+    *ready = true;
+    Ok(())
 }
 
 /// Initializes the dedicated CLI check Activity before any Rust audio call.

@@ -53,9 +53,10 @@ AVAudioSession interruption and route handling. The application owns its
 audio-session category, audio focus and background-audio policy. Call
 `pause()` and `resume()` from the application's lifecycle. Poll device
 failures and reopen with `selectDevice`; device changes do not reset the
-mixer's sample rate or discard queued music. Android app hosts initialize
-`ndk-context` with their JavaVM and application Context before audio calls;
-the application host supplies this setup before opening output.
+mixer's sample rate or discard queued music. On Android, hxn-audio takes
+the VM and the activity from `hxn_android_context`, which the hxn-window host
+defines. Without it, the host must initialize `ndk-context` before opening
+output.
 
 `metrics().latencySeconds` is a backend estimate: native callback-to-playback
 timestamps plus renderer buffering, or WebAudio base/output latency.

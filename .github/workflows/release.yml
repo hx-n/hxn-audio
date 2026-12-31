@@ -34,6 +34,7 @@ jobs:
           - { os: macos-latest,  name: ios,           runtimes: hl cpp, target: aarch64-apple-ios }
           - { os: macos-latest,  name: ios-simulator, runtimes: hl cpp, target: aarch64-apple-ios-sim }
           - { os: ubuntu-latest, name: android,       runtimes: hl cpp, target: aarch64-linux-android }
+          - { os: ubuntu-latest, name: android-x86_64, runtimes: hl cpp, target: x86_64-linux-android }
           - { os: ubuntu-latest, name: ash-wasm-threads, runtimes: hl, wasm: true, threads: true }
           - { os: ubuntu-latest, name: emcc-wasm, runtimes: cpp, wasm: true, emcc: true }
           - { os: ubuntu-latest, name: emcc-wasm-threads, runtimes: cpp, wasm: true, threads: true, emcc: true }
@@ -44,6 +45,15 @@ jobs:
           runtime: package
       - if: matrix.target
         run: rustup target add ${{ matrix.target }}
+      # The NDK's compiler, archiver and linker for the Android triple, at API level 26.
+      - if: contains(matrix.target, 'android')
+        run: |
+          ndk="$ANDROID_NDK_LATEST_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin"
+          triple=${{ matrix.target }}
+          name=${triple//-/_}
+          echo "CC_$name=$ndk/${triple}26-clang" >> "$GITHUB_ENV"
+          echo "AR_$name=$ndk/llvm-ar" >> "$GITHUB_ENV"
+          echo "CARGO_TARGET_${name^^}_LINKER=$ndk/${triple}26-clang" >> "$GITHUB_ENV"
       - if: matrix.wasm
         run: rustup component add rust-src
       - if: matrix.emcc
