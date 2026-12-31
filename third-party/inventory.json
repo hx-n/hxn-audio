@@ -2,11 +2,11 @@
   "inputs": [
     {
       "path": "Cargo.lock",
-      "sha256": "4e01c7d1de61c6088198fdc157292324777fe6d992916f8842ec07ee674ed8fe"
+      "sha256": "6ebe70f377c3763a5f131837ae73b4c6fe14f3a17a23cc985308c0f8689ba92c"
     },
     {
       "path": "Cargo.toml",
-      "sha256": "488cba0aaa5e3fee6159ed1bb3e27efe5279929a8f1bfceda20bb7410ee754da"
+      "sha256": "2ed3bdd331aedea6619e1409356a15be31182587f9eee7e7165da5ae7f53fb43"
     },
     {
       "path": "crates/hxn-audio-core/Cargo.toml",

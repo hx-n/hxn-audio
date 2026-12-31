@@ -1,11 +1,11 @@
 {
   "name": "hxn-audio",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Native audio output, voices, streaming PCM, buses and effects for Haxe",
   "url": "https://github.com/hx-n/hxn-audio",
   "license": "Apache",
   "contributors": ["darmie"],
-  "releasenote": "Depends on hxn with no version, so haxelib takes a dev link to hxn or the installed hxn, and lists the hxn that generated it, 0.3.18, which hxn.Bind.lib compares with the hxn in use. Needs hxn 0.3.18.",
+  "releasenote": "Plays sound in Android apps that hxn-window hosts, whose activity it now finds by itself, and adds a library for x86_64 Android. Needs hxn 0.3.18.",
   "hxn": { "version": "0.3.18", "cli": {"command":["haxe","-cp","{root}/sources","--run","hxn.audio.cli.Tool"],"files":["assets/hxn_audio_dsp.wasm","third-party"],"hooks":["before-build","before-package"],"namespace":"audio","version":1} },
   "dependencies": { "hxn": "" }
 }

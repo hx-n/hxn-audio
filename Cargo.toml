@@ -1,6 +1,6 @@
 [package]
 name = "hxn-audio"
-version = "0.1.3"
+version = "0.1.4"
 edition = "2024"
 license = "Apache-2.0"
 repository = "https://github.com/hx-n/hxn-audio"
@@ -26,7 +26,7 @@ cpal = "0.18.2"
 library = "audio"
 haxelib = "hxn-audio"
 contributors = ["darmie"]
-releasenote = "Depends on hxn with no version, so haxelib takes a dev link to hxn or the installed hxn, and lists the hxn that generated it, 0.3.18, which hxn.Bind.lib compares with the hxn in use. Needs hxn 0.3.18."
+releasenote = "Plays sound in Android apps that hxn-window hosts, whose activity it now finds by itself, and adds a library for x86_64 Android. Needs hxn 0.3.18."
 haxe = "examples/check"
 init = ["hxn.audio.Init.register()"]
 

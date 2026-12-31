@@ -216,7 +216,7 @@ source = "git+https://github.com/hx-n/hxn.git?tag=v0.3.18#a4e6b8d168e0068bfde42d
 
 [[package]]
 name = "hxn-audio"
-version = "0.1.3"
+version = "0.1.4"
 dependencies = [
  "cc",
  "cpal",
